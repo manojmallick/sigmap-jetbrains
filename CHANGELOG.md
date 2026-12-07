@@ -8,8 +8,17 @@ Format: [Semantic Versioning](https://semver.org/)
 
 ## [Unreleased]
 
+---
+
+## [4.3.2] — 2026-12-07
+
+Patch release — removes deprecated IntelliJ file-opening calls and records the post-4.3.1 documentation improvements.
+
 ### Fixed
-- **Deprecated file-opening API (#17):** the Open Context File action and SigMap Ask results now use the supported `OpenFileDescriptor` navigation API. A platform test covers opening and selecting a file, and Plugin Verifier coverage now includes the 2026.2 compatibility ceiling.
+- **Deprecated file-opening API (#17):** the Open Context File action and SigMap Ask results now use the `OpenFileDescriptor` navigation API. An IntelliJ platform test covers opening and selecting a file, and Plugin Verifier coverage now includes the 2026.2 compatibility ceiling.
+
+### Documentation
+- **Development and release guidance (#16):** added the README sections and the MIT license.
 
 ---
 

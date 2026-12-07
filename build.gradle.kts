@@ -11,7 +11,7 @@ val ideSinceBuild = "241"
 val ideUntilBuild = "262.*"
 
 group = "com.sigmap"
-version = "4.3.1"
+version = "4.3.2"
 
 repositories {
     mavenCentral()
@@ -41,6 +41,10 @@ intellijPlatform {
             untilBuild = ideUntilBuild
         }
         changeNotes = """
+            <h3>4.3.2</h3>
+            <ul>
+              <li>Removed deprecated <code>FileEditorManager.openFile(VirtualFile, Boolean)</code> calls; opening context files and SigMap Ask results now uses <code>OpenFileDescriptor</code> navigation.</li>
+            </ul>
             <h3>4.3.1</h3>
             <ul>
               <li>Fixed the status bar showing "SigMap: ?" on GUI-launched IDEs: the health probe (and Ask queries) now run with the login-shell environment so node resolves, and a failed probe falls back to the age-based A–F grade instead of "?".</li>
