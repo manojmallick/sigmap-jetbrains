@@ -8,7 +8,6 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import java.io.File
@@ -62,7 +61,7 @@ class OpenContextFileAction : AnAction() {
 
     private fun openFile(project: com.intellij.openapi.project.Project, file: File) {
         val virtualFile = LocalFileSystem.getInstance().findFileByIoFile(file) ?: return
-        FileEditorManager.getInstance(project).openFile(virtualFile, true)
+        navigateToFile(project, virtualFile)
     }
 
     override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT

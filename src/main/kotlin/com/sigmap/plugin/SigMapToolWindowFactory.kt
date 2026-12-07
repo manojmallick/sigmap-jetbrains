@@ -1,7 +1,6 @@
 package com.sigmap.plugin
 
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
@@ -96,6 +95,6 @@ class SigMapToolWindowPanel(private val project: Project) : JPanel(BorderLayout(
         val projectPath = project.basePath ?: return
         val virtualFile = LocalFileSystem.getInstance()
             .findFileByIoFile(File(projectPath, selected.file)) ?: return
-        FileEditorManager.getInstance(project).openFile(virtualFile, true)
+        navigateToFile(project, virtualFile)
     }
 }
