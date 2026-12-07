@@ -8,6 +8,9 @@ Format: [Semantic Versioning](https://semver.org/)
 
 ## [Unreleased]
 
+### Fixed
+- **Deprecated file-opening API (#17):** the Open Context File action and SigMap Ask results now use the supported `OpenFileDescriptor` navigation API. A platform test covers opening and selecting a file, and Plugin Verifier coverage now includes the 2026.2 compatibility ceiling.
+
 ---
 
 ## [4.3.1] — 2026-07-28
