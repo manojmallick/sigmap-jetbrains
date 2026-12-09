@@ -8,6 +8,22 @@ Format: [Semantic Versioning](https://semver.org/)
 
 ## [Unreleased]
 
+### Added
+- **SigMap Workbench** with Ask, Changes, Explore, Health, and Verify tool-window tabs.
+- **Changes review** with Working tree, Staged only, and Branch vs base scopes. Working tree includes staged, unstaged, and non-ignored untracked files.
+- **Architecture explorer** backed by SigMap's deterministic architecture map.
+- **Workspace diagnostics** backed by doctor and health output, including the detected CLI version.
+- Verification findings are listed with double-click navigation to the cited line in the plan or answer.
+- Health includes context regeneration, generated-context navigation, and MCP-command copy actions.
+- **Editor actions** for asking about selected code, explaining files, showing file impact, and verifying Markdown plans or AI answers.
+- Project-level Changes review base setting and a copyable MCP server command in Health.
+
+### Changed
+- Major version 5.0.0 adds the Workbench and requires SigMap CLI v8.90.0 or later for its complete feature set.
+- IDE compatibility now extends through IntelliJ Platform 2026.3 (build 263).
+- Ask result rows preview the indexed signature that best matches the query; no-match guidance suggests symbol/file terms and checking Health before refreshing.
+- Ask rows prefer the CLI's query-matched `previewSignature`, including curated query expansions.
+
 ---
 
 ## [4.3.2] — 2026-12-07

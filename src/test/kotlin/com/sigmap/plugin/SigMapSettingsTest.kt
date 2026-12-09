@@ -25,7 +25,9 @@ class SigMapSettingsTest {
 
         settings.cliPath = "/other/path"
         settings.probeIntervalMinutes = 5
+        settings.reviewBaseRef = "origin/main"
         assertEquals("/other/path", settings.state.cliPath)
         assertEquals(5, settings.state.probeIntervalMinutes)
+        assertEquals("origin/main", settings.state.reviewBaseRef)
     }
 }

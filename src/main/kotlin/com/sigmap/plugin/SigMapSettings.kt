@@ -16,6 +16,8 @@ class SigMapSettings : PersistentStateComponent<SigMapSettings.State> {
         var cliPath: String = ""
         /** How often the CLI health probe may run, in minutes. */
         var probeIntervalMinutes: Int = 10
+        /** Optional Git base ref used by the Workbench Changes branch scope. */
+        var reviewBaseRef: String = ""
     }
 
     private var myState = State()
@@ -33,6 +35,10 @@ class SigMapSettings : PersistentStateComponent<SigMapSettings.State> {
     var probeIntervalMinutes: Int
         get() = myState.probeIntervalMinutes
         set(value) { myState.probeIntervalMinutes = value }
+
+    var reviewBaseRef: String
+        get() = myState.reviewBaseRef
+        set(value) { myState.reviewBaseRef = value }
 
     companion object {
         fun getInstance(project: Project): SigMapSettings =

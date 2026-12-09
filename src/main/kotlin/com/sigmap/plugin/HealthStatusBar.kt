@@ -90,6 +90,7 @@ class HealthStatusBar(project: Project) : EditorBasedWidget(project), StatusBarW
             val group = DefaultActionGroup().apply {
                 am.getAction("SigMap.RegenerateContext")?.let(::add)
                 am.getAction("SigMap.OpenContextFile")?.let(::add)
+                am.getAction("SigMap.OpenWorkbench")?.let(::add)
                 am.getAction("SigMap.ViewRoadmap")?.let(::add)
             }
             if (group.childrenCount == 0) return@Consumer

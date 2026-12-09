@@ -19,11 +19,18 @@ class RegenerateAction : AnAction() {
 
     companion object {
         private const val TIMEOUT_MS = 5 * 60 * 1000L
+
+        fun runForProject(project: Project) {
+            RegenerateAction().runRegeneration(project)
+        }
     }
 
     override fun actionPerformed(e: AnActionEvent) {
         val project = e.project ?: return
+        runForProject(project)
+    }
 
+    private fun runRegeneration(project: Project) {
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, "Regenerating SigMap Context", true) {
             override fun run(indicator: ProgressIndicator) {
                 indicator.text = "Running gen-context..."

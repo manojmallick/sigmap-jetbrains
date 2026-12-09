@@ -5,7 +5,6 @@ import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationType
 import com.intellij.notification.Notifications
 import com.intellij.openapi.actionSystem.ActionUpdateThread
-import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.project.Project
@@ -15,6 +14,16 @@ import java.io.File
 class OpenContextFileAction : AnAction() {
     override fun actionPerformed(e: AnActionEvent) {
         val project = e.project ?: return
+        openForProject(project)
+    }
+
+    companion object {
+        fun openForProject(project: Project) {
+            OpenContextFileAction().openContextFile(project)
+        }
+    }
+
+    private fun openContextFile(project: Project) {
         val projectPath = project.basePath ?: return
 
         val contextFile = File(projectPath, ".github/copilot-instructions.md")
@@ -23,8 +32,10 @@ class OpenContextFileAction : AnAction() {
             // Try alternative paths
             val alternativePaths = listOf(
                 "CLAUDE.md",
+                "AGENTS.md",
                 ".cursorrules",
-                ".windsurfrules"
+                ".windsurfrules",
+                ".github/gemini-context.md",
             )
 
             for (altPath in alternativePaths) {
@@ -47,13 +58,11 @@ class OpenContextFileAction : AnAction() {
         val n = Notification(
             "SigMap",
             "SigMap: no context file found",
-            "No .github/copilot-instructions.md (or CLAUDE.md / .cursorrules / .windsurfrules) exists yet.",
+            "No generated context file was found. Checked Copilot, Claude, AGENTS, Cursor, Windsurf, and Gemini paths.",
             NotificationType.INFORMATION,
         )
         n.addAction(NotificationAction.createSimple("Generate now") {
-            ActionManager.getInstance().getAction("SigMap.RegenerateContext")?.let { action ->
-                ActionManager.getInstance().tryToExecute(action, null, null, "SigMapOpenContextFile", true)
-            }
+            RegenerateAction.runForProject(project)
             n.expire()
         })
         Notifications.Bus.notify(n, project)
