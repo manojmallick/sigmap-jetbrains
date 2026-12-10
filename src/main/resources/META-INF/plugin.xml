@@ -5,18 +5,20 @@
     <vendor email="support@sigmap.dev" url="https://github.com/manojmallick/sigmap">SigMap</vendor>
 
     <description><![CDATA[
-    <h2>SigMap — 96.8% Average Token Reduction for AI Coding Assistants</h2>
+    <h2>SigMap — AI context, change review, and code verification</h2>
 
-    <p>Zero-dependency AI context engine that extracts code signatures from 33 languages and generates compact context files for GitHub Copilot, Claude, Cursor, and other AI assistants.</p>
+    <p>Zero-dependency AI context engine that extracts code signatures from 38 languages and brings ranked search, change impact, architecture, diagnostics, and verification into JetBrains IDEs.</p>
 
     <h3>Features</h3>
     <ul>
       <li><strong>Automatic Context Generation</strong> — Extracts function signatures, class definitions, and type information</li>
       <li><strong>Health Status Bar</strong> — Shows context health grade (A-F), token count, and age; click for the SigMap action menu</li>
       <li><strong>Toolbar Actions</strong> — Regenerate context, open context file, view roadmap with one click</li>
+      <li><strong>SigMap Workbench</strong> — Ask, Changes, Explore, Health, and Verify tabs in one tool window</li>
+      <li><strong>Editor Actions</strong> — Ask about selected code, explain a file, inspect impact, verify a plan or AI answer</li>
       <li><strong>Stale Context Alerts</strong> — Notifies when context is over 24 hours old</li>
-      <li><strong>Settings</strong> — Tools → SigMap: explicit CLI path override, health-probe cadence</li>
-      <li><strong>33 Language Support</strong> — TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C++, C#, Ruby, PHP, Swift, Dart, Scala, SQL, GraphQL, Terraform, Protobuf, Vue, Svelte, HTML, CSS, YAML, TOML, Shell, Dockerfile, and more</li>
+      <li><strong>Settings</strong> — Tools → SigMap: explicit CLI path override, health-probe cadence, and optional Changes review base ref</li>
+      <li><strong>38 Language Support</strong> — TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C++, C#, Ruby, PHP, Swift, Dart, Scala, SQL, GraphQL, Terraform, Protobuf, Vue, Svelte, HTML, CSS, YAML, TOML, Shell, Dockerfile, and more</li>
     </ul>
 
     <p>Learn more at <a href="https://manojmallick.github.io/sigmap/">manojmallick.github.io/sigmap/</a></p>
@@ -52,12 +54,41 @@
             <action id="SigMap.OpenContextFile" 
                     class="com.sigmap.plugin.OpenContextFileAction" 
                     text="Open Context File" 
-                    description="Open .github/copilot-instructions.md"/>
+                    description="Open the generated SigMap context file"/>
             
             <action id="SigMap.ViewRoadmap" 
                     class="com.sigmap.plugin.ViewRoadmapAction" 
                     text="View Roadmap" 
                     description="Open SigMap roadmap in browser"/>
+
+            <action id="SigMap.OpenWorkbench"
+                    class="com.sigmap.plugin.OpenWorkbenchAction"
+                    text="Open Workbench"
+                    description="Open Ask, Changes, Explore, Health, and Verify"/>
+        </group>
+
+        <group id="SigMap.EditorActionGroup" text="SigMap" description="SigMap actions for the current editor file" popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <action id="SigMap.AskAboutSelection"
+                    class="com.sigmap.plugin.SigMapAskSelectionAction"
+                    text="Ask About Selection"
+                    description="Rank files related to the current selection"/>
+            <action id="SigMap.ExplainCurrentFile"
+                    class="com.sigmap.plugin.SigMapExplainFileAction"
+                    text="Explain Current File"
+                    description="Explain the current file using the SigMap index"/>
+            <action id="SigMap.ShowFileImpact"
+                    class="com.sigmap.plugin.SigMapShowImpactAction"
+                    text="Show File Impact"
+                    description="Show files affected by changing the current file"/>
+            <action id="SigMap.VerifyPlan"
+                    class="com.sigmap.plugin.SigMapVerifyPlanAction"
+                    text="Verify Plan"
+                    description="Check the current Markdown plan against the indexed project"/>
+            <action id="SigMap.VerifyAnswer"
+                    class="com.sigmap.plugin.SigMapVerifyAnswerAction"
+                    text="Verify AI Answer"
+                    description="Check claims in the current Markdown answer against the indexed project"/>
         </group>
     </actions>
 </idea-plugin>

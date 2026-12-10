@@ -4,14 +4,14 @@ import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.2.20"
-    id("org.jetbrains.intellij.platform") version "2.18.1"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 val ideSinceBuild = "241"
-val ideUntilBuild = "262.*"
+val ideUntilBuild = "263.*"
 
 group = "com.sigmap"
-version = "4.3.2"
+version = "5.0.0"
 
 repositories {
     mavenCentral()
@@ -41,6 +41,14 @@ intellijPlatform {
             untilBuild = ideUntilBuild
         }
         changeNotes = """
+            <h3>5.0.0</h3>
+            <ul>
+              <li>Added the SigMap Workbench with Ask, Changes, Explore, Health, and Verify sections.</li>
+              <li>Added diff review, architecture browsing, workspace diagnostics, and editor actions for explain, impact, and verification.</li>
+              <li>Verification findings are listed with navigation to their source lines.</li>
+              <li>Health includes context regeneration, context-file access, and MCP-command copy actions.</li>
+              <li>Extended compatibility through IntelliJ Platform 2026.3.</li>
+            </ul>
             <h3>4.3.2</h3>
             <ul>
               <li>Removed deprecated <code>FileEditorManager.openFile(VirtualFile, Boolean)</code> calls; opening context files and SigMap Ask results now uses <code>OpenFileDescriptor</code> navigation.</li>
@@ -83,6 +91,7 @@ intellijPlatform {
             create(IntelliJPlatformType.IntellijIdeaCommunity, "2024.1")
             create(IntelliJPlatformType.IntellijIdeaCommunity, "2025.2")
             create(IntelliJPlatformType.IntellijIdea, "2026.2")
+            create(IntelliJPlatformType.IntellijIdea, "2026.3")
         }
     }
 

@@ -28,13 +28,13 @@ class SigMapQueryTest {
     fun testParseResultsValidJson() {
         val json = """
             {"query":"auth","results":[
-              {"rank":1,"file":"src/auth.js","score":3.5,"sigs":["function login()","function logout()"],"tokens":42},
+              {"rank":1,"file":"src/auth.js","score":3.5,"sigs":["function login()","function logout()"],"tokens":42,"previewSignature":"function login()"},
               {"rank":2,"file":"src/token.js","score":1,"sigs":[],"tokens":10}
             ]}
         """.trimIndent()
         val results = SigMapQuery.parseResults(json)
         assertEquals(2, results.size)
-        assertEquals(QueryResult(1, "src/auth.js", 3.5, listOf("function login()", "function logout()"), 42), results[0])
+        assertEquals(QueryResult(1, "src/auth.js", 3.5, listOf("function login()", "function logout()"), 42, "function login()"), results[0])
         assertEquals(QueryResult(2, "src/token.js", 1.0, emptyList(), 10), results[1])
     }
 
@@ -51,5 +51,21 @@ class SigMapQueryTest {
         assertTrue(SigMapQuery.parseResults("not json").isEmpty())
         assertTrue(SigMapQuery.parseResults("{}").isEmpty())
         assertTrue(SigMapQuery.parseResults("""{"results":"nope"}""").isEmpty())
+    }
+
+    @Test
+    fun testRelevantSignaturePrefersQueryMatch() {
+        val add = "export function add(a, b)"
+        val multiply = "export function multiply(a, b)"
+
+        assertEquals(multiply, SigMapQuery.relevantSignature(listOf(add, multiply), "where is multiply implemented"))
+    }
+
+    @Test
+    fun testRelevantSignatureFallsBackWhenNoQueryTermMatches() {
+        val signatures = listOf("export function add(a, b)", "export function multiply(a, b)")
+
+        assertEquals(signatures.first(), SigMapQuery.relevantSignature(signatures, "where is it implemented"))
+        assertEquals(null, SigMapQuery.relevantSignature(emptyList(), "multiply"))
     }
 }
